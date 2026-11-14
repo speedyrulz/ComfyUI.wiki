@@ -15,15 +15,18 @@ git remote add upstream https://github.com/Comfy-Org/ComfyUI.git
 
 ## Syncing with upstream
 
-Upstream `master` moves several times a day. Merge it into the fork's `master` with a merge commit, not a rebase, so the fork's history and PR links stay intact:
+Upstream `master` moves several times a day. Merge it with a merge commit, not a rebase, so the fork's history and PR links stay intact. Like every other change, the sync goes through a PR:
 
 ```bash
 git fetch upstream
-git checkout master
+git switch -c sync-upstream origin/master
 git merge upstream/master -m "Merge upstream Comfy-Org/ComfyUI master"
 # resolve conflicts, run the checks below
-git push origin master
+git push -u origin sync-upstream
+# open a PR from sync-upstream into master, merge it, then delete the branch
 ```
+
+Besides the [checks](#checks), `python main.py --quick-test-for-ci --cpu --disable-all-custom-nodes` loads every built-in node and exits. It is a quick way to catch an upstream change that breaks a fork node at import time.
 
 To see what upstream has that the fork doesn't, and the other way round:
 
